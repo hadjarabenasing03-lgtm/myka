@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petal & Post - Hadjara's Diary</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary-color: #a64d79;
+    --secondary-color: #ffc2d9;
+    --background-color: #ffeef5;
+    --border-color: #d47fa6;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: var(--background-color);
+    margin: 0;
+    padding: 0;
+    color: var(--primary-color);
+    font-size: 16px;
+}
+html { scroll-behavior: smooth; }
+a { text-decoration: none; }
+ul { padding-left: 20px; }
+
+#home, #posts-section, #faves, #about-me, #contact {
+    display: none;
+}
+.visible-section { display: block !important; }
+
+nav {
+    background: var(--secondary-color);
+    padding: 10px 0;
+    text-align: center;
+    border-bottom: 4px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: var(--primary-color);
+    margin: 0 10px;
+    font-weight: bold;
+    font-size: 10px;
+    display: inline-block;
+    padding: 5px;
+}
+nav a:hover {
+    color: #ff70a6;
+    background: #fff;
+    box-shadow: 2px 2px 0 var(--border-color);
+}
+
+header {
+    background: #ffb6d1;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--primary-color);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 4px solid var(--border-color);
+    text-shadow: 2px 2px 0 var(--border-color);
+    animation: floating 2.5s ease-in-out infinite;
+}
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.container { width: 90%; max-width: 800px; margin: 30px auto; }
+.post, .home-content, .contact-content {
+    background: #fff;
+    padding: 15px;
+    border: 4px solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--secondary-color);
+    margin-bottom: 15px;
+}
+.post-header-style {
+    display: block;
+    background: #ffb6d1;
+    padding: 10px;
+    border: 4px solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--primary-color);
+    text-shadow: 1px 1px 0 var(--secondary-color);
+    cursor: default;
+}
+
+.home-main-layout { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.home-image-container { width: 35%; flex-shrink: 0; border: 4px solid var(--border-color); box-shadow: 4px 4px 0 var(--secondary-color); }
+.home-image-container img { width: 100%; height: auto; display: block; }
+.home-text-container { flex-grow: 1; width: 60%; }
+.home-sub-section { border: 4px solid var(--border-color); background: #fff; padding: 15px; margin-bottom: 15px; box-shadow: 4px 4px 0 var(--secondary-color); }
+.post p, .contact-content p, .post small, .home-content p { color: var(--primary-color); font-size: 10px; margin-top: 5px; line-height: 1.5; }
+
+input, textarea {
+    width: calc(100% - 16px);
+    padding: 8px;
+    border: 2px solid var(--secondary-color);
+    margin-top: 5px;
+    outline: none;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    box-shadow: inset 2px 2px 0 #ffd6e7;
+    resize: vertical;
+}
+button {
+    background: #ffb6d1;
+    border: 4px solid var(--border-color);
+    padding: 8px 12px;
+    margin-top: 5px;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 10px;
+    box-shadow: 4px 4px 0 var(--secondary-color);
+    transition: all 0.1s;
+}
+button:hover {
+    background: #ff9fc6;
+    box-shadow: 2px 2px 0 var(--secondary-color);
+    transform: translate(2px, 2px);
+}
+
+.comment { background: #f9f9f9; padding: 6px; border-left: 4px solid var(--secondary-color); margin-top: 5px; font-size: 8px; }
+.comment strong { font-weight: bold; color: var(--border-color); }
+
+.image-gallery { margin: 15px 0; width: 100%; display: flex; justify-content: space-between; gap: 5px; }
+.image-gallery img { width: 23%; height: 120px; object-fit: cover; border: 2px solid var(--border-color); transition: all 0.3s ease-in-out; }
+.gallery-zoom img:hover { transform: scale(1.1); z-index: 10; }
+.gallery-rotate img:hover { transform: rotate(5deg) scale(1.05); z-index: 10; transition: transform 0.3s ease-in-out; }
+
+.fun-facts-container { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.fun-facts-card { background: #ffd6e7; color: var(--primary-color); padding: 10px; border: 4px solid var(--border-color); box-shadow: 4px 4px 0 var(--secondary-color); font-weight: bold; cursor: pointer; transition: 0.1s; text-align: center; font-size: 10px; }
+.fun-facts-card:hover { background: #ffb6d1; box-shadow: 2px 2px 0 var(--secondary-color); transform: translate(2px, 2px); }
+
+.popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,204,218,0.7); justify-content: center; align-items: center; z-index: 1000; }
+.popup-content { background: #fff0f8; padding: 20px; max-width: 90%; width: 300px; text-align: center; border: 4px solid var(--border-color); box-shadow: 6px 6px 0 var(--secondary-color); position: relative; font-size: 10px; }
+.close { position: absolute; top: 5px; right: 10px; font-size: 20px; color: #ff6699; cursor: pointer; font-weight: bold; }
+
+footer { text-align: center; padding: 15px; background: #ffd6e7; color: var(--primary-color); margin-top: 30px; border-top: 4px solid var(--border-color); font-size: 8px; }
+#contact a { color: var(--primary-color); }
+#contact a:hover { color: #ff70a6; text-decoration: underline; }
+
+@media screen and (max-width: 700px) {
+    .home-main-layout { flex-direction: column; }
+    .home-image-container, .home-text-container { width: 100%; }
+    .image-gallery img { width: 48%; height: 100px; }
+    body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#" onclick="showSection('home'); return false;">Home</a>
+    <a href="#" onclick="showSection('posts-section'); return false;">Posts</a>
+    <a href="#" onclick="showSection('about-me'); return false;">About Me</a>
+    <a href="#" onclick="showSection('faves'); return false;">Photos</a>
+    <a href="#" onclick="showSection('contact'); return false;">Contact</a>
+</nav>
+
+<header>✮ ⋆ ˚｡ Hadjara's Diary 𖦹 ⋆｡°✩</header>
+
+<div class="container">
+    <div id="home" class="home-content visible-section">
+        <div class="home-main-layout">
+            <div class="home-image-container">
+                <img src="giyuu.jpg" alt="Profile image or main home image">
+            </div>
+            <div class="home-text-container">
+                <div class="home-sub-section">
+                    <h2 class="post-header-style">Welcome to Hadjara's Personal Space!</h2>
+                    <p>This is my online diary where I share my thoughts, experiences, and anything related to me. Feel free to explore!</p>
+                </div>
+                <div class="home-sub-section">
+                    <h2 class="post-header-style">Konnichiwa!ᯓ★</h2>
+                    <p>Step inside, you’ll find posts, random stuff, and bits of me scattered everywhere. -`✮´- </p>
+                </div>
+                <div class="home-sub-section">
+                    <h2 class="post-header-style">Caution⚠︎</h2>
+                    <p>very pink, very chaotic ⋆｡˚୨୧˚｡⋆</p>
+                </div>
+                <div class="home-sub-section">
+                    <h2 class="post-header-style clickable-title quote-button-style" id="random-quote-title" onclick="changeQuote()">Quotes⋆𐙚₊˚⊹♡</h2>
+                    <p id="current-quote" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="posts-section">
+    <h2 class="post-header-style">★ Blog Entries & Rants ★</h2>
+
+    <div id="post-2" class="post">
+        <h2 class="post-header-style">My first cute entry ౨ৎ𐙚</h2>
+        <small>November 10, 2025 12:35 am</small>
+        <p>I'm learning how to create my own website, and I'm already obsessed!</p>
+        <p>(⸝⸝> ω <⸝⸝)♡ I never thought coding could be this fun, but only when pink is present, hehe. (˶ᵔ ᵕ ᵔ˶)</p>
+        <div class="comment-box">
+            <input type="text" id="commentName2" placeholder="Your name..." aria-label="Your name for comment">
+            <textarea id="commentText2" placeholder="Write a comment..." aria-label="Write your comment"></textarea>
+            <button onclick="addComment(2)">Send Comment</button>
+            <div id="comments2"></div>
+        </div>
+    </div>
+
+    <div id="post-3" class="post">
+        <h2 class="post-header-style">Birthday ヾ( ˃ᴗ˂ )◞ • *✰ </h2>
+        <small>November 11, 2025 12:00 am</small>
+        <p>Today is my little sister's birthday. I wish we could celebrate her birthday, but my hometown is too far,</p>
+        <p>and I have class early in the morning. (╥﹏╥)</p>
+        <div class="comment-box">
+            <input type="text" id="commentName3" placeholder="Your name...">
+            <textarea id="commentText3" placeholder="Write a comment..."></textarea>
+            <button onclick="addComment(3)">Send Comment</button>
+            <div id="comments3"></div>
+        </div>
+    </div>
+
+    <div id="post-4" class="post">
+        <h2 class="post-header-style">Wifi ᯤ</h2>
+        <small>November 22, 2025 4:00 pm</small>
+        <p>I'm sad. It's been almost two weeks since our Wi-Fi connection went out, and I can't update my website.</p>
+        <p>I've been stuck since November 11.૮(˶ㅠ︿ㅠ)a</p>
+        <div class="comment-box">
+            <input type="text" id="commentName4" placeholder="Your name...">
+            <textarea id="commentText4" placeholder="Write a comment..."></textarea>
+            <button onclick="addComment(4)">Send Comment</button>
+            <div id="comments4"></div>
+        </div>
+    </div>
+
+    <div id="post-5" class="post">
+        <h2 class="post-header-style">NSTP ₍₍⚞(˶˃ ᵕ ˂˶)⚟⁾⁾</h2>
+        <small>November 23, 2025 1:00 pm</small>
+        <p>I'm done with our NSTP activity, and boy, it was very tiring because I was sleep-deprived. Why do we always have to pay when it's NSTP time? It really feels like a waste of money. Still, it's okay, as I'm hoping to get my first perfect grade (uno) since I'm always present in every meeting. Fighting!! ٩(^ᗜ^ )و ´-</p>
+        <div class="comment-box">
+            <input type="text" id="commentName5" placeholder="Your name...">
+            <textarea id="commentText5" placeholder="Write a comment..."></textarea>
+            <button onclick="addComment(5)">Send Comment</button>
+            <div id="comments5"></div>
+        </div>
+    </div>
+
+    <div id="post-6" class="post">
+        <h2 class="post-header-style">No Class! ♡⸜(˶˃ ᵕ ˂˶)⸝♡</h2>
+        <small>November 24, 2025 9:00 am</small>
+        <p>I woke up and it was raining. I was still undecided about if I should go to school or not. Thankfully, our first class was suspended. I was very happy since I had no desire to go to school, but I'm angry too because our second class, which is Calculus, did not suspend our class. Thankfully, I didn't catch a cold (I didn't have an umbrella). (¬_¬ꐦ) •ˋ◠ˊ•</p>
+        <div class="comment-box">
+            <input type="text" id="commentName6" placeholder="Your name...">
+            <textarea id="commentText6" placeholder="Write a comment..."></textarea>
+            <button onclick="addComment(6)">Send Comment</button>
+            <div id="comments6"></div>
+        </div>
+    </div>
+
+    <div id="post-7" class="post">
+        <h2 class="post-header-style">No Class! Part 2 ♡⸜(˶˃ ᵕ ˂˶)⸝♡</h2>
+        <small>November 25, 2025 9:00 am</small>
+        <p>Class is still suspended because of the heavy rain yesterday, which caused flooding in some areas of Iligan. I hope everyone is safe. My room almost flooded too. ദ്ദി(ㅠᯅㅠ) I want to change boarding house or room. I spent the whole night sleeping, playing some games, and, of course, doing some of my projects or schoolwork. (˵ ¬ᴗ¬˵)</p>
+        <div class="comment-box">
+            <input type="text" id="commentName7" placeholder="Your name...">
+            <textarea id="commentText7" placeholder="Write a comment..."></textarea>
+            <button onclick="addComment(7)">Send Comment</button>
+            <div id="comments7"></div>
+        </div>
+    </div>
+
+    <div id="post-8" class="post">
+        <h2 class="post-header-style">KTV ˖ ݁𖥔(˵ •̀ ᴗ - ˵ ) ˖ ݁𖥔 ݁˖ </h2>
+        <small>November 26, 2025 2:00 pm</small>
+        <p>I finally went to a new place with my school friends! We did some karaoke and sang our hearts out. I'm feeling a bit sad now because my social battery ran out so quickly. I really wanted to enjoy the whole time, but I just couldn't. I felt bad for my friends, like I brought the mood down by coming along. But I'm still super thankful that I got to go to a new place and make some memories.(˶˃ ᵕ ˂˶) .ᐟ.ᐟ</p>
+        <div class="comment-box">
+            <input type="text" id="commentName8" placeholder="Your name...">
+            <textarea id="commentText8" placeholder="Write a comment..."></textarea>
+            <button onclick="addComment(8)">Send Comment</button>
+            <div id="comments8"></div>
+        </div>
+    </div>
+</div>
+
+<div id="faves">
+    <h2 class="post-header-style">★ Random Photos ★</h2>
+     <div id="faves-1" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">C3( ˶ˆᗜˆ˵ )</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="1k.jpg" alt="C3 photo 1" loading="lazy">
+            <img src="2k.jpg" alt="C3 photo 2" loading="lazy">
+            <img src="3k.jpg" alt="C3 photo 3" loading="lazy">
+            <img src="4k.jpg" alt="C3 photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-2" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">KTV⸜(｡˃ ᵕ ˂ )⸝♡</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="3 ktv.jpg" alt="KTV outing photo 3" loading="lazy">
+            <img src="2 ktv.jpg" alt="KTV outing photo 2" loading="lazy">
+            <img src="1 ktv.jpg" alt="KTV outing photo 1" loading="lazy">
+            <img src="4ktv.jpg" alt="KTV outing photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-3" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">Going from SND to Iligan(˶˃ ᵕ ˂˶)</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="2 eyy.jpg" alt="byebye photo 1" loading="lazy">
+            <img src="3 eyy.jpg" alt="byebye photo 2" loading="lazy">
+            <img src="5 eyy.jpg" alt="byebye photo 3" loading="lazy">
+            <img src="1 eyy.jpg" alt="byebye photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-4" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">NSTP - Dela Mar(๑ > ᴗ < ๑)</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="1d.jpg" alt="swimming photo 1" loading="lazy">
+            <img src="2d.jpg" alt="swimming photo 2" loading="lazy">
+            <img src="3d.jpg" alt="swimming photo 3 "loading="lazy">
+            <img src="4d.jpg" alt="swimming photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-5" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">Drone Show('. • ᵕ •. `)</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="1q.jpg" alt="drone photo 1" loading="lazy">
+            <img src="2q.jpg" alt="drone photo 2" loading="lazy">
+            <img src="3q.jpg" alt="drone photo 3" loading="lazy">
+            <img src="4q.jpg" alt="drone photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-6" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">NSTP - BLS Day 1( ꩜ ᯅ ꩜;)⁭ ⁭</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="1a.jpg" alt="bls photo 1" loading="lazy">
+            <img src="2a.jpg" alt="bls photo 2" loading="lazy">
+            <img src="3a.jpg" alt="bls photo 3" loading="lazy">
+            <img src="4a.jpg" alt="bls photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-7" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">Sea - Eren Yeager? °❀⋆.ೃ࿔*:･⁭</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="1s.jpg" alt="sea photo 1" loading="lazy">
+            <img src="2s.jpg" alt="sea photo 2" loading="lazy">
+            <img src="3s.jpg" alt="sea photo 3" loading="lazy">
+            <img src="4s.jpg" alt="sea photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-8" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">Ulam - Yummyyyy (っ´ཀ`)っ⁭</h3>
+        <div class="image-gallery gallery-rotate">
+            <img src="1w.jpg" alt="ulam photo 1" loading="lazy">
+            <img src="2w.jpg" alt="ulam photo 2" loading="lazy">
+            <img src="3w.jpg" alt="ulam photo 3" loading="lazy">
+            <img src="4w.jpg" alt="ulam photo 4" loading="lazy">
+        </div>
+    </div>
+
+    <div id="faves-9" class="post">
+        <h3 class="post-header-style" style="font-size: 12px;">Kimetsu No Yaiba (⸝⸝⸝>﹏<⸝⸝⸝)</h3>
+        <div class="image-gallery gallery-zoom">
+            <img src="1z.jpg" alt="kny photo 1" loading="lazy">
+            <img src="4z.jpg" alt="kny photo 2" loading="lazy">
+            <img src="3z.jpg" alt="kny photo 3" loading="lazy">
+            <img src="2z.jpg" alt="kny photo 4" loading="lazy">
+        </div>
+    </div>
+</div>
+
+<div id="about-me">
+    <h2 class="post-header-style">About Me ⋆౨ৎ˚⟡˖</h2>
+    <div class="post">
+        <div class="fun-facts-container">
+            <div class="fun-facts-card" data-letter="Hadjara M. Benasing">Name</div>
+            <div class="fun-facts-card" data-letter="Hadjars/Jara/Myka/Yka">Nickname</div>
+            <div class="fun-facts-card" data-letter="18">Age</div>
+            <div class="fun-facts-card" data-letter="December 30, 2006">Birthday</div>
+            <div class="fun-facts-card" data-letter="Mindanao State University - Iligan Institute of Technology">School</div>
+            <div class="fun-facts-card" data-letter="Computer Application">Program</div>
+            <div class="fun-facts-card" data-letter="1st Year">Year Level</div>
+            <div class="fun-facts-card" data-letter="She/Her">Pronouns</div>
+            <div class="fun-facts-card" data-letter="ISFJ">MBTI</div>
+            <div class="fun-facts-card" data-letter="Capricorn">Zodiac Sign</div>
+            <div class="fun-facts-card" data-letter="Earth">Zodiac Element</div>
+            <div class="fun-facts-card" data-letter="Act of Service">Love Language</div>
+        </div>
+    </div>
+
+    <h2 class="post-header-style">Quick Facts ⊹˚. ♡.𖥔 ݁ ˖</h2>
+    <div class="post">
+            <div class="fun-facts-container quick">
+            <div class="fun-facts-card" data-letter="Reading/Cooking">Hobbies</div>
+            <div class="fun-facts-card" data-letter="Giyuu Tomioka">Comfort Character</div>
+            <div class="fun-facts-card" data-letter="Gamer">Vibe</div>
+            <div class="fun-facts-card" data-letter="Money/Ice-cream/Spaghetti">Things that make me happy</div>
+            <div class="fun-facts-card" data-letter="Doing this website">Current Obsession</div>
+            <div class="fun-facts-card" data-letter="Shifting to Civl Engineering">Goal This Year</div>
+            <div class="fun-facts-card" data-letter="Will prioritize you/Kind/Honest">Green Flags</div>
+            <div class="fun-facts-card" data-letter="Professional Overthinker (Lvl999)">Useless Talent</div>
+            <div class="fun-facts-card" data-letter="Stay in the game and stay alive">Current Motto</div>
+            <div class="fun-facts-card" data-letter="Pink">Favorite Color</div>
+            <div class="fun-facts-card" data-letter="Ice Cream">Favorite Food</div>
+            <div class="fun-facts-card" data-letter="Cat/lil bro/lil sis">Favorite Animal</div>
+            <div class="fun-facts-card" data-letter="Demon Slayer/One Piece/School Babysitters">Favorite Anime</div>
+            <div class="fun-facts-card" data-letter="Chuckie/Water">Favorite Drink</div>
+        </div>
+    </div>
+</div>
+
+    <div id="contact" class="contact-content post">
+        <h2 class="post-header-style">Contact Me</h2>
+        <p>You can reach out to me via email or social media:</p>
+        <ul>
+            <li>Email: <a href="mailto:hadjarabenasing03@gmail.com">hadjarabenasing03@gmail.com</a></li>
+            <li>Instagram: <a href="https://www.instagram.com/jara.xrx?igsh=MXV1dG9ubzd0ZmQzaQ==">jara.xrx</a></li>
+            <li>Facebook: <a href="https://www.facebook.com/share/1Zjk6sFt7B/">Hadjara</a></li>
+        </ul>
+    </div>
+</div>
+
+<footer>© 2025 Hadjara's Diary</footer>
+
+<div id="popup" class="popup" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="popup-content">
+        <span class="close" role="button" aria-label="Close popup">&times;</span>
+        <p id="popup-text"></p>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const STORAGE_KEY = 'hadjaraDiaryComments';
+    let allComments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    const sections = ['home', 'posts-section', 'faves', 'about-me', 'contact'];
+    const commentContainers = {}; 
+
+    window.showSection = function(sectionId) {
+        sections.forEach(id => document.getElementById(id)?.classList.remove('visible-section'));
+        const target = document.getElementById(sectionId);
+        if(target){ 
+            target.classList.add('visible-section');
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
+    function renderComments(postId) {
+        const container = commentContainers[postId];
+        if (!container) return;
+        container.innerHTML = '';
+        const comments = allComments[postId] || [];
+        comments.forEach(comment => {
+            const div = document.createElement("div");
+            div.className = "comment";
+            div.innerHTML = `<strong>${comment.name}:</strong> ${comment.text}`;
+            container.appendChild(div);
+        });
+    }
+
+    window.addComment = function(postIdNum) {
+        const postId = `post-${postIdNum}`;
+        const nameEl = document.getElementById(`commentName${postIdNum}`);
+        const textEl = document.getElementById(`commentText${postIdNum}`);
+        const name = nameEl.value.trim() || "Anonymous";
+        const text = textEl.value.trim();
+        if (!text) return;
+        const newComment = { name, text, timestamp: new Date().toISOString() };
+        allComments[postId] = allComments[postId] || [];
+        allComments[postId].push(newComment);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allComments));
+        nameEl.value = ""; textEl.value = "";
+        renderComments(postId);
+    };
+
+    const quotes = [
+        "“Set your heart ablaze.” — Rengoku Kyujuro",
+        "“Hard work is worthless for those who don’t believe in themselves.” — Naruto Uzumaki",
+        "“A life with love is a life that’s been lived.” - Kaguya Shinomiya",
+        "“Every journey starts with a single step.” - Rimuru Tempest"
+    ];
+    let currentQuoteIndex = Math.floor(Math.random()*quotes.length);
+    document.getElementById('current-quote').textContent = quotes[currentQuoteIndex];
+    window.changeQuote = () => {
+        currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+        document.getElementById('current-quote').textContent = quotes[currentQuoteIndex];
+    };
+
+    const popup = document.getElementById("popup");
+    const popupText = document.getElementById("popup-text");
+    const popupClose = document.querySelector(".close");
+    document.querySelectorAll(".fun-facts-card").forEach(card => {
+        card.addEventListener("click", () => {
+            popupText.textContent = card.dataset.letter;
+            popup.style.display = "flex";
+            popup.setAttribute("aria-hidden","false");
+        });
+    });
+    const closePopup = () => {
+        popup.style.display = "none";
+        popup.setAttribute("aria-hidden","true");
+    };
+    popupClose.addEventListener("click", closePopup);
+    popup.addEventListener("click", e => e.target === popup && closePopup());
+    document.addEventListener("keydown", e => e.key === "Escape" && popup.style.display === "flex" && closePopup());
+
+    showSection('home');
+});
+</script>
+
+</body>
+</html>
